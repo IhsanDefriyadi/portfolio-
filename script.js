@@ -39,8 +39,6 @@
       title: 'Compost Monitoring Expert System',
       period: '2025 \u2013 2026',
       category: 'AI EXPERT SYSTEM & IOT',
-      image: 'assets/gmbr/Automation.png',
-      imageAlt: 'Dashboard Sistem Monitoring Kematangan Kompos',
       stack: ['Python', 'Mamdani Fuzzy Logic', 'IoT', 'Data Logging'],
       summary: 'Rule-based expert system using Mamdani fuzzy logic to evaluate compost conditions from logged temperature and moisture data.',
       highlights: [
@@ -165,6 +163,51 @@
     document.body.style.overflow = '';
     if (lastFocusedEl) lastFocusedEl.focus();
   }
+
+  const CERTIFICATES = {
+    ivosights: {
+      category: 'INTERNSHIP CERTIFICATE',
+      title: 'Certificate of Internship Completion',
+      org: 'PT Ivosights \u00B7 Feb 2026 \u2013 Oct 2026',
+      type: 'image',
+      file: 'assets/gmbr/Certificate Intern Ivosights_Ihsan Defriyadi.pptx_page-0001.jpg'
+    },
+    asahimas: {
+      category: 'INTERNSHIP CERTIFICATE',
+      title: 'Certificate of Industrial Internship (PKL)',
+      org: 'PT Asahimas Flat Glass \u00B7 Aug 2025 \u2013 Sep 2025',
+      type: 'image',
+      file: 'assets/gmbr/PKL_Asahimas.png'
+    }
+  };
+
+  function openCertificateModal(certId) {
+    const cert = CERTIFICATES[certId];
+    if (!cert) return;
+    const encodedPath = encodeURI(cert.file);
+    const mediaHtml = cert.type === 'pdf'
+      ? `<div class="modal-pdf-wrap"><iframe src="${escapeHtml(encodedPath)}#view=FitH" title="${escapeHtml(cert.title)}"></iframe></div>`
+      : `<figure class="modal-preview modal-preview-cert"><img src="${escapeHtml(encodedPath)}" alt="${escapeHtml(cert.title)}"></figure>`;
+    const actionLabel = cert.type === 'pdf' ? 'Open PDF in New Tab \u2197' : 'Open Full Image \u2197';
+
+    lastFocusedEl = document.activeElement;
+    modalContent.innerHTML = `
+      <p class="project-category">${escapeHtml(cert.category)}</p>
+      <h3 id="modal-title">${escapeHtml(cert.title)}</h3>
+      <p class="org-line">${escapeHtml(cert.org)}</p>
+      ${mediaHtml}
+      <div class="modal-actions">
+        <a href="${escapeHtml(encodedPath)}" target="_blank" rel="noopener" class="btn btn-ghost">${actionLabel}</a>
+      </div>
+    `;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalCloseBtn.focus();
+  }
+
+  document.querySelectorAll('.cert-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openCertificateModal(btn.dataset.certId));
+  });
 
   grid.addEventListener('click', (e) => {
     const card = e.target.closest('.project-card');
@@ -341,9 +384,9 @@
       automation: {
         title: 'AUTOMATION',
         image: 'assets/gmbr/Automation.png',
-        alt: 'Preview Sistem Monitoring Kematangan Kompos',
+        alt: 'Preview Project Automation',
         caption: 'Compost Monitoring Expert System',
-        projectId: 'compost-expert-system'
+        projectId: 'compost-expert-systemm'
       },
       center: {
         isProfile: true,
